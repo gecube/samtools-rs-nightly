@@ -73,6 +73,9 @@ def main():
             # shards go round the platform's workloads: arm64 GRCh38, CHM13, GRCh38, ...
             measure.append({"platform": p, "runs_on": runner, "workload": workloads[i % len(workloads)],
                             "shard": i + 1})
+    only = env.get("IN_ONLY", "").strip()
+    if only and not nightly:
+        measure = [m for m in measure if m["workload"] in only.split(",")]
     json.dump(comps, open("comps.json", "w"), indent=1)
     timeout = min(355, minutes + 75)
     # hts-conformance at the commit samtools-rs main pins (CONFORMANCE): its bench rows and corpus for the samtools

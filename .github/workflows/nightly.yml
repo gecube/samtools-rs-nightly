@@ -31,6 +31,9 @@ on:
       mac:
         description: "Shards on macOS (samtools commands, then minibwa on a small genome)"
         default: "0"
+      only:
+        description: "Only these workloads (comma-separated: minibwa-grch38, minibwa-chm13, samtools, minibwa-small)"
+        default: ""
       prs:
         description: "Also each open PR against its merge base"
         type: boolean
@@ -80,6 +83,7 @@ jobs:
           IN_X64: ${{ inputs.x64 }}
           IN_MAC: ${{ inputs.mac }}
           IN_PRS: ${{ inputs.prs }}
+          IN_ONLY: ${{ inputs.only }}
         run: python3 -I bin/plan.py
 
   build:
