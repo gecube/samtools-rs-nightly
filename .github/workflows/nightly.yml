@@ -186,7 +186,7 @@ jobs:
           sudo apt-get install -y -q --no-install-recommends linux-tools-common "linux-tools-$(uname -r)" >/dev/null \
             || sudo apt-get install -y -q --no-install-recommends linux-tools-common linux-tools-azure >/dev/null || true
           sudo sysctl -w kernel.perf_event_paranoid=-1 || true
-          perf stat -e cycles,instructions -- sleep 0.1 2>&1 | tail -6 || echo "no perf"
+          perf stat -e cycles,instructions -- sleep 0.1 || echo "no perf"
 
       # minibwa on GRCh38 or T2T-CHM13 (Linux arm64): the index and 1M pairs of HG002 from the release
       - name: Genome index and reads
