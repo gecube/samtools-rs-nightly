@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-19",
+ "run": "50474330580",
+ "url": "https://github.com/gecube/samtools-rs-nightly/actions/runs/50474330580",
+ "nightly": false,
+ "comps": [
+  {
+   "id": "main",
+   "label": "main b834e02 \u2192 b834e02 (A/A)",
+   "base": "b834e0290f8b4510468f7704b5b073cfb02d2422",
+   "head": "b834e0290f8b4510468f7704b5b073cfb02d2422",
+   "kind": "main"
+  }
+ ],
+ "machines": [],
+ "groups": [],
+ "samtools": []
+}
