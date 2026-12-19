@@ -198,8 +198,10 @@ jobs:
           mkdir -p idx && cd idx
           sums=$(curl -fsSL "$DATA/$g.sha256")
           parts=$(echo "$sums" | awk '{print $2}' | grep part- | sort)
-          time (for p in $parts; do curl -fsSL --retry 5 "$DATA/$p"; done | zstd -dc | tar -x)
+          time (for p in $parts; do curl -fsSL --retry 5 "$DATA/$p"; done | tee >(sha256sum | cut -c1-64 > ../idx.sha256) | zstd -dc | tar -x)
           ls -l; cd ..
+          sleep 1; want=$(echo "$sums" | awk '$2 !~ /part-/ {print $1}')
+          [[ $(cat idx.sha256) == "$want" ]] && echo "index archive SHA-256 ok" || { echo "index archive SHA-256 differs"; exit 1; }
           for r in R1 R2; do curl -fsSL --retry 5 -O "$DATA/hg002.1m.$r.fq.gz"; done
           curl -fsSL "$DATA/hg002.1m.sha256" | head -2 | sha256sum -c
           gzip -dc hg002.1m.R1.fq.gz > r1.fq && gzip -dc hg002.1m.R2.fq.gz > r2.fq && rm hg002.1m.R?.fq.gz
