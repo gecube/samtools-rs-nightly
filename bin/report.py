@@ -10,7 +10,8 @@ Verdict on the primary metric (cycles when the runner counts them, else wall tim
 lower end is above +1% (minibwa) or +2% (a samtools row: shorter runs, more rows), faster when its upper end is
 below the same margin's negative, else the same. Peak RSS: more memory when the median ratio is above +5%. A SAM
 that differs between runs of a comparison (minibwa), or an exit status that differs between base and head, is
-raised whatever the times say. samtools rows whose base takes under min_wall (bench.py's 0.25 s) get no verdict.
+raised whatever the times say. samtools rows whose base takes under min_wall (bench.py's 0.25 s), and any group
+with under 6 paired rounds, get no verdict.
 """
 import argparse
 import glob
@@ -25,6 +26,7 @@ import sys
 MARGIN = {"minibwa": 0.01, "samtools": 0.02}
 RSS_MARGIN = 0.05
 BOOT = 1000
+MIN_ROUNDS = 6  # fewer paired rounds give no verdict: an odd few leave the order of base and head unbalanced
 
 
 def load(samples_dir):
@@ -130,6 +132,8 @@ def aggregate(runs, comps):
         flags = []
         if family(wl) == "samtools" and base_wall < g["min_wall"]:
             verdict = "short"
+        elif n_rounds < MIN_ROUNDS:
+            verdict = f"under {MIN_ROUNDS} rounds"
         elif p.get("lo") is not None and p["lo"] > margin:
             verdict = "slower"
         elif p.get("hi") is not None and p["hi"] < -margin:

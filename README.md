@@ -40,7 +40,8 @@ judged on wall time; instructions are shown too: between runs of the same binary
 - **more memory**: the median peak RSS is up by more than 5%;
 - **SAM differs** (minibwa) or **exit status** (a command's exit status differs between base and head, or is not 0):
   raised whatever the times say;
-- a samtools row whose base takes under 0.25 s gets no verdict (start-up and timer resolution decide it).
+- a samtools row whose base takes under 0.25 s gets no verdict (start-up and timer resolution decide it), and neither
+  does anything with under 6 paired rounds (a short run by hand: an A/A of 3 rounds came out at +1.2% [+0.4, +1.7]).
 
 A slower verdict, a differing SAM or exit status opens (or adds to) an issue labelled `regression` naming the PR or
 main and the numbers. Each night's results go into `results/<date>/<run>.json`, one line per comparison and workload
