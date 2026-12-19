@@ -248,8 +248,14 @@ def replace_block(text, name, body):
     return text + f"\n{b}\n{body}\n{e}\n"
 
 
-def alarms_of(groups, sam):
+def alarms_of(groups, sam, comps=()):
     out = []
+    measured = {g["comp"] for g in groups}
+    for c in comps:
+        if c["id"] not in measured:
+            out.append({"comp": c["id"], "label": c["label"], "platform": "", "workload": "", "task": "",
+                        "verdict": "not measured (no build on any platform, or no samples)", "flags": [], "metrics": {},
+                        "primary": ""})
     for g in groups:
         bad = (g["verdict"] == "slower" and family(g["workload"]) == "minibwa") or g["flags"]
         if bad:
@@ -277,7 +283,8 @@ def file_issues(alarms, comps, date, url, forced):
         by_comp.setdefault(a["comp"], []).append(a)
     for comp, items in by_comp.items():
         c = next((x for x in comps if x["id"] == comp), {"label": comp})
-        kind = "SAM differs" if any("SAM differs" in a["flags"] for a in items) else "Slower"
+        kind = ("SAM differs" if any("SAM differs" in a["flags"] for a in items)
+                else "Not measured" if all(a["verdict"].startswith("not measured") for a in items) else "Slower")
         what = f"PR #{c['pr']}" if c.get("pr") else ("main" if comp == "main" else c["label"])
         title = ("[test] " if forced else "") + f"{kind}: {what}"
         body = [f"Night {date}, [run]({url}). {c['label']}" + (f" ({c['url']})" if c.get("url") else ""), "",
@@ -323,7 +330,7 @@ def main():
     result = {"date": args.date, "run": args.run, "url": args.url, "nightly": args.nightly, "comps": comps,
               "machines": machines, "groups": groups, "samtools": sam}
     with open(f"results/{args.date}/{args.run}.json", "w") as f:
-        json.dump(result, f, indent=1)
+        json.dump(result, f, separators=(",", ":"))
     with open("results/history.jsonl", "a") as f:
         for g in groups:
             if family(g["workload"]) == "minibwa":
@@ -343,7 +350,7 @@ def main():
     readme = replace_block(readme, "latest", tables(groups, sam, args.date, args.url, comps))
     readme = replace_block(readme, "trend", trend("results/history.jsonl"))
     open("README.md", "w").write(readme)
-    alarms = alarms_of(groups, sam)
+    alarms = alarms_of(groups, sam, comps)
     if args.force_alarm and groups:
         g = dict(groups[0])
         g["flags"] = g["flags"] + ["forced test"]

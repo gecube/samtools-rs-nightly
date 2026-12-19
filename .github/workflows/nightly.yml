@@ -223,16 +223,16 @@ jobs:
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: small
-          key: small-${{ runner.os }}-${{ hashFiles('hts-conformance/corpus/synth_perf.py') }}-500k
+          key: small-${{ runner.os }}-${{ hashFiles('hts-conformance/corpus/synth_perf.py') }}-3m
       - name: Make the small genome
         if: matrix.workload == 'minibwa-small' && steps.small.outputs.cache-hit != 'true'
         shell: bash
         run: |
           mkdir -p small
-          # 150 Mb random genome (five contigs and chrM) and 500k simulated pairs, as hts-conformance's perf set
+          # 150 Mb random genome (five contigs and chrM) and 3M simulated pairs (a run of about 10 s), as hts-conformance's perf set
           time python3 -I hts-conformance/corpus/synth_perf.py ref small/ref.fa 1
           s=$(ls -d bins/* | head -1)
-          time (python3 -I hts-conformance/corpus/synth_perf.py sam small/ref.fa 500000 2 \
+          time (python3 -I hts-conformance/corpus/synth_perf.py sam small/ref.fa 3000000 2 \
             | $s/samtools fastq -n -1 small/r1.fq -2 small/r2.fq -0 /dev/null -s /dev/null -)
           time $s/minibwa index small/ref.fa small/ref.fa
           ls -l small
