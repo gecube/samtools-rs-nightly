@@ -75,7 +75,11 @@ behave differently on an Apple chip, so a PR's own measurement on a Mac still co
 ## Latest run
 
 <!-- latest:begin -->
-No run yet.
+Run of 2026-12-19 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50475350909)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
+
+| Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Peak RSS | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| main 2a42e65 → 2a42e65 (A/A) | linux-x86_64 | samtools, 55 rows | 1 × 1 | | wall, geometric mean of the rows -0.3% | | | same |
 <!-- latest:end -->
 
 ## main over time

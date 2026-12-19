@@ -1,0 +1,1917 @@
+{
+ "date": "2026-12-19",
+ "run": "50475350909",
+ "url": "https://github.com/gecube/samtools-rs-nightly/actions/runs/50475350909",
+ "nightly": false,
+ "comps": [
+  {
+   "id": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "kind": "main"
+  }
+ ],
+ "machines": [
+  {
+   "type": "machine",
+   "workload": "samtools",
+   "shard": "linux-x64-samtools-1",
+   "counters": "rusage",
+   "min_wall": 0.25,
+   "platform": "linux-x86_64",
+   "cpus": 4,
+   "runner": "GitHub Actions 1000001508",
+   "image": "ubuntu26 20261214.36.1",
+   "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "chip": "AMD EPYC 9V74 80-Core Processor",
+   "memory_gb": 15.6
+  }
+ ],
+ "groups": [
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "cat/-",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.054,
+   "head_wall": 0.054,
+   "metrics": {
+    "wall": {
+     "med": -0.37,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "collate/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.395,
+   "head_wall": 2.422,
+   "metrics": {
+    "wall": {
+     "med": 1.1,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 1.53,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "collate/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.346,
+   "head_wall": 1.375,
+   "metrics": {
+    "wall": {
+     "med": 2.19,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.07,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "collate/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.372,
+   "head_wall": 1.369,
+   "metrics": {
+    "wall": {
+     "med": -0.19,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.3,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "collate_fast/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.614,
+   "head_wall": 0.612,
+   "metrics": {
+    "wall": {
+     "med": -0.36,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.33,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "collate_fast/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.301,
+   "head_wall": 0.295,
+   "metrics": {
+    "wall": {
+     "med": -2.06,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -1.29,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "faidx/-",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.004,
+   "head_wall": 0.004,
+   "metrics": {
+    "wall": {
+     "med": -2.27,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "fastq/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.988,
+   "head_wall": 1.996,
+   "metrics": {
+    "wall": {
+     "med": 0.43,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.4,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "fastq/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.845,
+   "head_wall": 0.844,
+   "metrics": {
+    "wall": {
+     "med": -0.13,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 1.06,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "fastq/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.835,
+   "head_wall": 0.83,
+   "metrics": {
+    "wall": {
+     "med": -0.61,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.84,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "fixmate/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 6.539,
+   "head_wall": 6.581,
+   "metrics": {
+    "wall": {
+     "med": 0.64,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.64,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "fixmate/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.479,
+   "head_wall": 2.48,
+   "metrics": {
+    "wall": {
+     "med": 0.06,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.02,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "fixmate/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.448,
+   "head_wall": 2.427,
+   "metrics": {
+    "wall": {
+     "med": -0.85,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.41,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "flagstat/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.518,
+   "head_wall": 0.517,
+   "metrics": {
+    "wall": {
+     "med": -0.02,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "flagstat/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.217,
+   "head_wall": 0.224,
+   "metrics": {
+    "wall": {
+     "med": 3.0,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.27,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "flagstat/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.211,
+   "head_wall": 0.209,
+   "metrics": {
+    "wall": {
+     "med": -1.04,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.13,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "idxstats/-",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.002,
+   "head_wall": 0.002,
+   "metrics": {
+    "wall": {
+     "med": -17.39,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "import/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 4.968,
+   "head_wall": 4.939,
+   "metrics": {
+    "wall": {
+     "med": -0.57,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.56,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "import/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.898,
+   "head_wall": 1.864,
+   "metrics": {
+    "wall": {
+     "med": -1.77,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -1.76,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "import/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.876,
+   "head_wall": 1.883,
+   "metrics": {
+    "wall": {
+     "med": 0.37,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.27,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "index/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.521,
+   "head_wall": 0.52,
+   "metrics": {
+    "wall": {
+     "med": -0.17,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.19,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "index/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.223,
+   "head_wall": 0.227,
+   "metrics": {
+    "wall": {
+     "med": 1.66,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 1.58,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "index/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.211,
+   "head_wall": 0.213,
+   "metrics": {
+    "wall": {
+     "med": 1.04,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.26,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "markdup/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 6.747,
+   "head_wall": 6.711,
+   "metrics": {
+    "wall": {
+     "med": -0.53,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.55,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "markdup/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.545,
+   "head_wall": 2.558,
+   "metrics": {
+    "wall": {
+     "med": 0.48,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.11,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 1.7
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "markdup/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.571,
+   "head_wall": 2.545,
+   "metrics": {
+    "wall": {
+     "med": -1.0,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.03,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.83
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "markdup_optical/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 9.284,
+   "head_wall": 9.286,
+   "metrics": {
+    "wall": {
+     "med": 0.02,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.02,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "markdup_optical/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 4.905,
+   "head_wall": 4.874,
+   "metrics": {
+    "wall": {
+     "med": -0.62,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.39,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": -0.44
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "merge/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 3.847,
+   "head_wall": 3.851,
+   "metrics": {
+    "wall": {
+     "med": 0.1,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.1,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "merge/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.488,
+   "head_wall": 1.487,
+   "metrics": {
+    "wall": {
+     "med": -0.07,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.43,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "merge/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.524,
+   "head_wall": 1.509,
+   "metrics": {
+    "wall": {
+     "med": -1.03,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.18,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "quickcheck/-",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.002,
+   "head_wall": 0.001,
+   "metrics": {
+    "wall": {
+     "med": -17.65,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -50.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 6.575,
+   "head_wall": 6.575,
+   "metrics": {
+    "wall": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.02,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.13
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.543,
+   "head_wall": 2.516,
+   "metrics": {
+    "wall": {
+     "med": -1.07,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.33,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": -0.29
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.551,
+   "head_wall": 2.563,
+   "metrics": {
+    "wall": {
+     "med": 0.46,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.29,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": -0.14
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort_m50/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 8.487,
+   "head_wall": 8.459,
+   "metrics": {
+    "wall": {
+     "med": -0.33,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.32,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": -0.17
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort_m50/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.978,
+   "head_wall": 2.969,
+   "metrics": {
+    "wall": {
+     "med": -0.33,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.42,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 2.2
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort_m50/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 2.579,
+   "head_wall": 2.529,
+   "metrics": {
+    "wall": {
+     "med": -1.94,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.21,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": -0.16
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "sort_name/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.663,
+   "head_wall": 1.668,
+   "metrics": {
+    "wall": {
+     "med": 0.28,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.51,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": -0.18
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_bam/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 3.741,
+   "head_wall": 3.756,
+   "metrics": {
+    "wall": {
+     "med": 0.38,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.37,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_bam/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.424,
+   "head_wall": 1.439,
+   "metrics": {
+    "wall": {
+     "med": 1.08,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.4,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_bam/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 1.451,
+   "head_wall": 1.462,
+   "metrics": {
+    "wall": {
+     "med": 0.73,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.38,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_count/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.517,
+   "head_wall": 0.51,
+   "metrics": {
+    "wall": {
+     "med": -1.28,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -1.35,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_count/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.216,
+   "head_wall": 0.217,
+   "metrics": {
+    "wall": {
+     "med": 0.23,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.27,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_count/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.207,
+   "head_wall": 0.209,
+   "metrics": {
+    "wall": {
+     "med": 0.87,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.13,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_expr/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.745,
+   "head_wall": 0.746,
+   "metrics": {
+    "wall": {
+     "med": 0.03,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_expr/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.423,
+   "head_wall": 0.413,
+   "metrics": {
+    "wall": {
+     "med": -2.36,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.92,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_filter/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.515,
+   "head_wall": 0.514,
+   "metrics": {
+    "wall": {
+     "med": -0.14,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.19,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_filter/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.22,
+   "head_wall": 0.22,
+   "metrics": {
+    "wall": {
+     "med": 0.05,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.27,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_region/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.105,
+   "head_wall": 0.105,
+   "metrics": {
+    "wall": {
+     "med": 0.1,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_region/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.046,
+   "head_wall": 0.047,
+   "metrics": {
+    "wall": {
+     "med": 2.16,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 0.0,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_region/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.046,
+   "head_wall": 0.047,
+   "metrics": {
+    "wall": {
+     "med": 2.16,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 1.27,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "short",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_sam/1",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.888,
+   "head_wall": 0.861,
+   "metrics": {
+    "wall": {
+     "med": -3.03,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -2.93,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.51
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_sam/4",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.376,
+   "head_wall": 0.376,
+   "metrics": {
+    "wall": {
+     "med": -0.03,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": -0.74,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  },
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "base": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "head": "2a42e65e4baa811f65fea3a93e955b8185f99e60",
+   "platform": "linux-x86_64",
+   "workload": "samtools",
+   "task": "view_sam/8",
+   "counters": "rusage",
+   "primary": "wall",
+   "shards": 1,
+   "rounds": 1,
+   "base_wall": 0.378,
+   "head_wall": 0.373,
+   "metrics": {
+    "wall": {
+     "med": -1.48,
+     "lo": null,
+     "hi": null
+    },
+    "cpu": {
+     "med": 1.31,
+     "lo": null,
+     "hi": null
+    },
+    "rss_mb": {
+     "med": 0.0
+    }
+   },
+   "verdict": "same",
+   "flags": [],
+   "hash_mismatch": [],
+   "exits": []
+  }
+ ],
+ "samtools": [
+  {
+   "comp": "main",
+   "label": "main 2a42e65 \u2192 2a42e65 (A/A)",
+   "platform": "linux-x86_64",
+   "rows": 55,
+   "rounds": 1,
+   "shards": 1,
+   "geomean_wall": -0.34,
+   "slower": [],
+   "faster": [],
+   "flags": []
+  }
+ ]
+}
