@@ -75,6 +75,13 @@ def main():
     ap.add_argument("--max-rounds", type=int, default=0)
     args = ap.parse_args()
     comps = json.load(open(args.comps))
+    tool = "minibwa" if args.workload == "minibwa" else "samtools"
+    missing = [c["id"] for c in comps if not all(os.path.exists(os.path.join(args.bins, c[w], tool)) for w in ("base", "head"))]
+    if missing:
+        print(f"no {tool} binaries (a build failed?) for: {', '.join(missing)}; left out", flush=True)
+    comps = [c for c in comps if c["id"] not in missing]
+    if not comps:
+        return 0
     meter = common.Meter()
     tmp = tempfile.mkdtemp(prefix="ab-")
     min_wall = 0

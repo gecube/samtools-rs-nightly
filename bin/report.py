@@ -187,7 +187,7 @@ def summarize_samtools(groups):
     return out
 
 
-def tables(groups, sam, date, url):
+def tables(groups, sam, date, url, comps=()):
     lines = [f"Run of {date} ([log]({url})). Change = head against base, median of the per-round ratios, with its "
              "95% interval; the primary metric is cycles where the runner counts them, else wall time.", "",
              "| Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Peak RSS | Verdict |",
@@ -207,6 +207,10 @@ def tables(groups, sam, date, url):
         gm = "–" if a["geomean_wall"] is None else f"{a['geomean_wall']:+.1f}%"
         lines.append(f"| {a['label']} | {a['platform']} | samtools, {a['rows']} rows | {a['shards']} × {a['rounds'] // max(a['shards'], 1)} "
                      f"| | wall, geometric mean of the rows {gm} | | | {v} |")
+    measured = {g["comp"] for g in groups} | {a["comp"] for a in sam}
+    for c in comps:
+        if c["id"] not in measured:
+            lines.append(f"| {c['label']} | | | | | | | | not measured (no build, or no samples) |")
     return "\n".join(lines)
 
 
@@ -309,6 +313,9 @@ def main():
     args = ap.parse_args()
     comps = json.load(open(args.comps))
     runs, machines = load(args.samples)
+    if not runs:
+        print("no samples: nothing measured (the builds or the shards failed); no results written")
+        return 0
     groups = aggregate(runs, comps)
     sam = summarize_samtools(groups)
     os.makedirs(f"results/{args.date}", exist_ok=True)
@@ -332,7 +339,7 @@ def main():
         if main_c and any(g["comp"] == "main" for g in groups):
             open("results/last-main.txt", "w").write(f"{main_c['head']} {args.date}\n")
     readme = open("README.md").read()
-    readme = replace_block(readme, "latest", tables(groups, sam, args.date, args.url))
+    readme = replace_block(readme, "latest", tables(groups, sam, args.date, args.url, comps))
     readme = replace_block(readme, "trend", trend("results/history.jsonl"))
     open("README.md", "w").write(readme)
     alarms = alarms_of(groups, sam)
@@ -340,7 +347,7 @@ def main():
         g = dict(groups[0])
         g["flags"] = g["flags"] + ["forced test"]
         alarms = [g]
-    print(tables(groups, sam, args.date, args.url))
+    print(tables(groups, sam, args.date, args.url, comps))
     print(f"\n{len(alarms)} alarm(s)")
     if args.issues and alarms:
         file_issues(alarms, comps, args.date, args.url, args.force_alarm)
