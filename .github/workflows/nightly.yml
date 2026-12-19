@@ -1,0 +1,288 @@
+name: Nightly
+
+# Speed of samtools-rs, A/B, on GitHub's free runners: main against the main measured the night before, and each open
+# PR's head against its merge base with main. bin/plan.py makes the plan, every commit is built once per platform,
+# then the measuring shards run interleaved rounds of base and head (bin/ab.py) until the night's time is up, and
+# bin/report.py turns the samples into results/, the README's tables and, for a slowdown or a differing output, an
+# issue. Nightly: 8 shards on Linux arm64 (minibwa on GRCh38 and T2T-CHM13), 4 on Linux x64 and 3 on macOS
+# (samtools commands; minibwa on a small genome), 300 minutes each, from 22:00 UTC. A run by hand is small unless
+# told otherwise.
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Base: a ref or commit of samtools-rs (empty with head empty: the nightly comparisons)"
+        default: ""
+      head:
+        description: "Head: a ref or commit of samtools-rs"
+        default: ""
+      minutes:
+        description: "Minutes of measuring per shard"
+        default: "15"
+      arm:
+        description: "Shards on Linux arm64 (minibwa, GRCh38 and CHM13 in turn)"
+        default: "2"
+      x64:
+        description: "Shards on Linux x64 (samtools commands)"
+        default: "0"
+      mac:
+        description: "Shards on macOS (samtools commands, then minibwa on a small genome)"
+        default: "0"
+      prs:
+        description: "Also each open PR against its merge base"
+        type: boolean
+        default: false
+      commit:
+        description: "Commit the results"
+        type: boolean
+        default: true
+      force_alarm:
+        description: "Test: raise (and close) an issue whatever the numbers say"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  DATA: https://github.com/${{ github.repository }}/releases/download/data-v1
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      comps: ${{ steps.plan.outputs.comps }}
+      build: ${{ steps.plan.outputs.build }}
+      measure: ${{ steps.plan.outputs.measure }}
+      minutes: ${{ steps.plan.outputs.minutes }}
+      timeout: ${{ steps.plan.outputs.timeout }}
+      conformance: ${{ steps.plan.outputs.conformance }}
+      end: ${{ steps.plan.outputs.end }}
+      date: ${{ steps.plan.outputs.date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_BASE: ${{ inputs.base }}
+          IN_HEAD: ${{ inputs.head }}
+          IN_MINUTES: ${{ inputs.minutes }}
+          IN_ARM: ${{ inputs.arm }}
+          IN_X64: ${{ inputs.x64 }}
+          IN_MAC: ${{ inputs.mac }}
+          IN_PRS: ${{ inputs.prs }}
+        run: python3 -I bin/plan.py
+
+  build:
+    name: Build ${{ matrix.platform }} ${{ matrix.sha }}
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.build) }}
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 45
+    steps:
+      - name: Rust
+        shell: bash
+        run: |
+          if ! command -v rustup >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+          echo "RUSTC=$(rustc -V | tr -c 'A-Za-z0-9.\n' '-')" >> $GITHUB_ENV
+      - name: Built before
+        id: cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: out
+          key: bin-${{ matrix.platform }}-${{ matrix.sha }}-${{ env.RUSTC }}
+      - name: libbz2 (Linux)
+        if: steps.cache.outputs.cache-hit != 'true' && runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libbz2-dev zlib1g-dev
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          repository: gecube/samtools-rs
+          ref: ${{ matrix.sha }}
+          path: src
+          persist-credentials: false
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: src
+        shell: bash
+        run: |
+          time cargo build --release --locked
+          mkdir ../out && cp target/release/samtools target/release/bcftools target/release/minibwa ../out/
+      - name: Save
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: out
+          key: bin-${{ matrix.platform }}-${{ matrix.sha }}-${{ env.RUSTC }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bin-${{ matrix.platform }}-${{ matrix.sha }}
+          path: out
+          retention-days: 3
+
+  measure:
+    name: ${{ matrix.workload }} ${{ matrix.platform }} ${{ matrix.shard }}
+    needs: [plan, build]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.measure) }}
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout) }}
+    env:
+      SHARD: ${{ matrix.platform }}-${{ matrix.workload }}-${{ matrix.shard }}
+      COMPS: ${{ needs.plan.outputs.comps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: nightly
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bin-${{ matrix.platform }}-*
+          path: bins-raw
+      - name: Binaries and comparisons
+        shell: bash
+        run: |
+          mkdir bins
+          for d in bins-raw/bin-${{ matrix.platform }}-*; do mv "$d" "bins/${d##*-}"; done
+          chmod +x bins/*/*
+          ls -l bins/*
+          printf '%s' "$COMPS" > comps.json
+          python3 -c 'import json; print(json.dumps(json.load(open("comps.json")), indent=1))'
+      - name: Machine
+        shell: bash
+        run: |
+          uname -a; nproc 2>/dev/null || sysctl -n hw.ncpu; df -h . ; (free -g || vm_stat) 2>/dev/null | head -5
+          (lscpu 2>/dev/null || sysctl -n machdep.cpu.brand_string) | head -20
+      - name: perf (Linux)
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        shell: bash
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q --no-install-recommends linux-tools-common "linux-tools-$(uname -r)" >/dev/null \
+            || sudo apt-get install -y -q --no-install-recommends linux-tools-common linux-tools-azure >/dev/null || true
+          sudo sysctl -w kernel.perf_event_paranoid=-1 || true
+          perf stat -e cycles,instructions -- sleep 0.1 2>&1 | tail -6 || echo "no perf"
+
+      # minibwa on GRCh38 or T2T-CHM13 (Linux arm64): the index and 1M pairs of HG002 from the release
+      - name: Genome index and reads
+        if: startsWith(matrix.workload, 'minibwa-') && matrix.workload != 'minibwa-small'
+        shell: bash
+        run: |
+          g=${{ matrix.workload }}; g=${g#minibwa-}
+          sudo apt-get install -y -q --no-install-recommends zstd >/dev/null || true
+          mkdir -p idx && cd idx
+          sums=$(curl -fsSL "$DATA/$g.sha256")
+          parts=$(echo "$sums" | awk '{print $2}' | grep part- | sort)
+          time (for p in $parts; do curl -fsSL --retry 5 "$DATA/$p"; done | zstd -dc | tar -x)
+          ls -l; cd ..
+          for r in R1 R2; do curl -fsSL --retry 5 -O "$DATA/hg002.1m.$r.fq.gz"; done
+          curl -fsSL "$DATA/hg002.1m.sha256" | head -2 | sha256sum -c
+          gzip -dc hg002.1m.R1.fq.gz > r1.fq && gzip -dc hg002.1m.R2.fq.gz > r2.fq && rm hg002.1m.R?.fq.gz
+          df -h .
+
+      # samtools commands, and the small genome: hts-conformance at the commit samtools-rs main pins
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: matrix.workload == 'samtools' || matrix.workload == 'minibwa-small'
+        with:
+          repository: gecube/hts-conformance
+          ref: ${{ needs.plan.outputs.conformance }}
+          path: hts-conformance
+          persist-credentials: false
+      - uses: ./hts-conformance/.github/actions/oracle
+        if: matrix.workload == 'samtools'
+      - name: Small genome
+        id: small
+        if: matrix.workload == 'minibwa-small'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: small
+          key: small-${{ runner.os }}-${{ hashFiles('hts-conformance/corpus/synth_perf.py') }}-500k
+      - name: Make the small genome
+        if: matrix.workload == 'minibwa-small' && steps.small.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          mkdir -p small
+          # 150 Mb random genome (five contigs and chrM) and 500k simulated pairs, as hts-conformance's perf set
+          time python3 -I hts-conformance/corpus/synth_perf.py ref small/ref.fa 1
+          s=$(ls -d bins/* | head -1)
+          time (python3 -I hts-conformance/corpus/synth_perf.py sam small/ref.fa 500000 2 \
+            | $s/samtools fastq -n -1 small/r1.fq -2 small/r2.fq -0 /dev/null -s /dev/null -)
+          time $s/minibwa index small/ref.fa small/ref.fa
+          ls -l small
+      - name: Save the small genome
+        if: matrix.workload == 'minibwa-small' && steps.small.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: small
+          key: ${{ steps.small.outputs.cache-primary-key }}
+
+      - name: Measure
+        shell: bash
+        run: |
+          deadline=$(( $(date +%s) + ${{ needs.plan.outputs.minutes }} * 60 ))
+          end=${{ needs.plan.outputs.end }}
+          (( deadline > end )) && deadline=$end
+          echo "measuring until $(date -u -d @$deadline 2>/dev/null || date -u -r $deadline)"
+          common="--comps comps.json --bins bins --deadline $deadline --out samples.jsonl --tag ${{ matrix.workload }}"
+          case ${{ matrix.workload }} in
+            minibwa-small) python3 -I nightly/bin/ab.py minibwa $common --index small/ref.fa --r1 small/r1.fq --r2 small/r2.fq ;;
+            minibwa-*) python3 -I nightly/bin/ab.py minibwa $common --index idx/index --r1 r1.fq --r2 r2.fq ;;
+            samtools) python3 -I nightly/bin/ab.py samtools $common --hts hts-conformance ;;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: samples-${{ env.SHARD }}
+          path: samples.jsonl
+          if-no-files-found: ignore
+          retention-days: 90
+
+  report:
+    needs: [plan, measure]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMPS: ${{ needs.plan.outputs.comps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: samples-*
+          path: samples
+      - name: Report
+        run: |
+          printf '%s' "$COMPS" > comps.json
+          python3 -I bin/report.py --samples samples --comps comps.json --date ${{ needs.plan.outputs.date }} \
+            --run ${{ github.run_id }} --url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            ${{ github.event_name == 'schedule' && '--nightly' || '' }} --issues ${{ inputs.force_alarm && '--force-alarm' || '' }} \
+            | tee -a $GITHUB_STEP_SUMMARY
+      - name: Commit
+        if: github.event_name == 'schedule' || inputs.commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results README.md
+          git commit -q -m "Results of ${{ needs.plan.outputs.date }}, run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 10; done

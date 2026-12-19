@@ -1,0 +1,94 @@
+name: Data
+
+# Mirrors the inputs of the minibwa workloads into this repository's release `data-v1`, once (run by hand): GitHub's
+# runners download a release asset much faster than Zenodo serves one, and every arm64 shard needs a genome's index
+# each night. The genomes' minibwa indexes come from GenACGT's Zenodo record 24241986 (CC BY 4.0), checked against
+# their SHA-256 there, unpacked from xz and packed again with zstd (fast to unpack), in parts under GitHub's 2 GiB
+# per asset. The reads are the first million pairs of the HG002 NovaSeq 2x150 PCR-free 30x run of Google's public
+# genomics data (brain-genomics-public), streamed, not downloaded whole. README.md lists the sources and hashes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release data-v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view data-v1 >/dev/null 2>&1 || gh release create data-v1 --title "Data v1" \
+            --notes "Inputs of the nightly minibwa workloads; README.md says where they come from."
+
+  genome:
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: grch38
+            file: GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.minibwa.tar.xz
+            sha256: a1b67af5f4d205dcbbe10e9701edcb549a7e96d070c516fed5d5edd6cafc63cc
+          - name: chm13
+            file: chm13v2.0.fa.minibwa.tar.xz
+            sha256: c48245bcdc4d1180b23dcf5a0843a688c4cb1d45efa32727be25e41824fc15ea
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Room
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h . /mnt
+      - name: Download from Zenodo
+        working-directory: /mnt
+        run: |
+          sudo chown $USER /mnt
+          time curl -fL --retry 5 --retry-delay 10 -C - -o a.tar.xz "https://zenodo.org/records/24241986/files/${{ matrix.file }}?download=1"
+          echo "${{ matrix.sha256 }}  a.tar.xz" | sha256sum -c
+      - name: Pack with zstd, in parts
+        working-directory: /mnt
+        run: |
+          time (xz -dc -T0 a.tar.xz | zstd -T0 -10 -q -o ${{ matrix.name }}.index.tar.zst)
+          rm a.tar.xz
+          tar -tvf ${{ matrix.name }}.index.tar.zst --use-compress-program=unzstd
+          split -b 1900M -d ${{ matrix.name }}.index.tar.zst ${{ matrix.name }}.index.tar.zst.part-
+          sha256sum ${{ matrix.name }}.index.tar.zst ${{ matrix.name }}.index.tar.zst.part-* | tee ${{ matrix.name }}.sha256
+          rm ${{ matrix.name }}.index.tar.zst
+          ls -l
+      - name: Upload
+        working-directory: /mnt
+        run: gh release upload data-v1 ${{ matrix.name }}.index.tar.zst.part-* ${{ matrix.name }}.sha256 --clobber
+
+  reads:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SRC: https://storage.googleapis.com/brain-genomics-public/research/sequencing/fastq/novaseq/wgs_pcr_free/30x
+      PAIRS: 1000000
+    steps:
+      - name: The first pairs of HG002
+        run: |
+          for r in R1 R2; do
+            # head stops the stream early; curl's broken pipe is expected
+            (curl -sfL "$SRC/HG002.novaseq.pcr-free.30x.$r.fastq.gz" | gzip -dc | head -n $((PAIRS * 4)) | gzip -6 > hg002.1m.$r.fq.gz) || true
+            gzip -dc hg002.1m.$r.fq.gz | awk 'NR % 4 == 1' | wc -l
+          done
+          gzip -dc hg002.1m.R1.fq.gz | awk 'NR % 4 == 1 {print $1}' > n1
+          gzip -dc hg002.1m.R2.fq.gz | awk 'NR % 4 == 1 {print $1}' > n2
+          cmp n1 n2 && echo "R1 and R2 pair up"
+          test $(wc -l < n1) -eq $PAIRS
+          sha256sum hg002.1m.R1.fq.gz hg002.1m.R2.fq.gz | tee hg002.1m.sha256
+          printf 'Source: %s/HG002.novaseq.pcr-free.30x.{R1,R2}.fastq.gz, the first %d records of each\n' "$SRC" $PAIRS >> hg002.1m.sha256
+      - name: Upload
+        run: gh release upload data-v1 hg002.1m.R1.fq.gz hg002.1m.R2.fq.gz hg002.1m.sha256 --clobber
