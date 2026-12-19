@@ -190,14 +190,15 @@ def summarize_samtools(groups):
 def tables(groups, sam, date, url, comps=()):
     lines = [f"Run of {date} ([log]({url})). Change = head against base, median of the per-round ratios, with its "
              "95% interval; the primary metric is cycles where the runner counts them, else wall time.", "",
-             "| Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Peak RSS | Verdict |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Instructions | Peak RSS | Verdict |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for g in groups:
         if family(g["workload"]) != "minibwa":
             continue
         lines.append(f"| {g['label']} | {g['platform']} | {g['workload']} | {g['shards']} × {g['rounds'] // max(g['shards'], 1)} "
                      f"| {g['base_wall']:.1f} s | {g['primary']} {fmt_change(g['metrics'].get(g['primary']))} "
-                     f"| {fmt_change(g['metrics'].get('cpu'))} | {fmt_change(g['metrics'].get('rss_mb'))} "
+                     f"| {fmt_change(g['metrics'].get('cpu'))} | {fmt_change(g['metrics'].get('instructions'))} "
+                     f"| {fmt_change(g['metrics'].get('rss_mb'))} "
                      f"| {g['verdict']}{'; ' + ', '.join(g['flags']) if g['flags'] else ''} |")
     for a in sam:
         v = "; ".join(x for x in (
@@ -206,11 +207,11 @@ def tables(groups, sam, date, url, comps=()):
             "; ".join(a["flags"][:3])) if x) or "same"
         gm = "–" if a["geomean_wall"] is None else f"{a['geomean_wall']:+.1f}%"
         lines.append(f"| {a['label']} | {a['platform']} | samtools, {a['rows']} rows | {a['shards']} × {a['rounds'] // max(a['shards'], 1)} "
-                     f"| | wall, geometric mean of the rows {gm} | | | {v} |")
+                     f"| | wall, geometric mean of the rows {gm} | | | | {v} |")
     measured = {g["comp"] for g in groups} | {a["comp"] for a in sam}
     for c in comps:
         if c["id"] not in measured:
-            lines.append(f"| {c['label']} | | | | | | | | not measured (no build, or no samples) |")
+            lines.append(f"| {c['label']} | | | | | | | | | not measured (no build, or no samples) |")
     return "\n".join(lines)
 
 

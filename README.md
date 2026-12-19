@@ -31,7 +31,9 @@ them, with the machine's description) are kept as the run's artifacts for 90 day
 
 For each round the head's time is divided by the base's next to it. Across a platform's shards these ratios give the
 median change and a 95% interval (a two-level bootstrap: shards, then rounds within them). The primary metric is
-cycles where the runner counts them (`perf stat` on Linux, `/usr/bin/time -l` on macOS), else wall time.
+cycles where the runner counts them, else wall time. On the first runs `perf stat` counted cycles and instructions on
+the Linux arm64 runners (Neoverse N2 and V3) but not on the x64 ones (AMD EPYC: "cycles not supported"), so x64 is
+judged on wall time; instructions are shown too: between runs of the same binary they moved by 0.01%.
 
 - **slower**: the interval's lower end is above +1% (minibwa) or +2% (a samtools row);
 - **faster**: its upper end is below -1% (or -2%);
