@@ -75,11 +75,12 @@ behave differently on an Apple chip, so a PR's own measurement on a Mac still co
 ## Latest run
 
 <!-- latest:begin -->
-Run of 2026-12-19 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50475350909)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
+Run of 2026-12-19 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50477659913)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
 
 | Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Peak RSS | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| main 2a42e65 → 2a42e65 (A/A) | linux-x86_64 | samtools, 55 rows | 1 × 1 | | wall, geometric mean of the rows -0.3% | | | same |
+| main 2a42e65 → 2a42e65 (A/A) | linux-aarch64 | minibwa-chm13 | 1 × 14 | 39.9 s | cycles +0.1% [-0.1, +0.5] | +0.1% [-0.1, +0.5] | +0.0% | same |
+| main 2a42e65 → 2a42e65 (A/A) | linux-aarch64 | minibwa-grch38 | 1 × 12 | 43.5 s | cycles -0.2% [-0.8, -0.0] | -0.2% [-0.8, -0.0] | -0.1% | same |
 <!-- latest:end -->
 
 ## main over time
