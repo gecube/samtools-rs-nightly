@@ -78,16 +78,23 @@ behave differently on an Apple chip, so a PR's own measurement on a Mac still co
 ## Latest run
 
 <!-- latest:begin -->
-Run of 2026-12-19 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50480714722)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
+Run of 2026-12-20 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50559936679)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
 
 | Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Instructions | Peak RSS | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| main 2a42e65 → 2a42e65 (A/A) | linux-aarch64 | minibwa-grch38 | 1 × 3 | 40.9 s | cycles +1.2% [+0.4, +1.7] | +1.2% [+0.4, +1.7] | -0.0% | +0.1% | same |
-| PR #4 b834e02 → 08d3416 | linux-aarch64 | minibwa-grch38 | 1 × 3 | 41.4 s | cycles +0.5% [+0.2, +0.7] | +0.5% [+0.2, +0.7] | +0.0% | -0.0% | same |
+| main 7736653 → 7736653 (A/A) | darwin-arm64 | minibwa-small | 1 × 766 | 11.7 s | wall -0.2% [-0.6, +0.5] | -0.3% [-0.6, +0.3] | – | +0.0% | same |
+| main 7736653 → 7736653 (A/A) | linux-aarch64 | minibwa-chm13 | 4 × 232 | 38.3 s | cycles +0.0% [-0.1, +0.2] | +0.0% [-0.1, +0.2] | +0.0% | +0.0% | same |
+| main 7736653 → 7736653 (A/A) | linux-aarch64 | minibwa-grch38 | 4 × 221 | 39.9 s | cycles +0.0% [-0.0, +0.0] | +0.0% [-0.0, +0.0] | -0.0% | +0.0% | same |
+| main 7736653 → 7736653 (A/A) | darwin-arm64 | samtools, 55 rows | 2 × 77 | | wall, geometric mean of the rows +0.1% | | | | same |
+| main 7736653 → 7736653 (A/A) | linux-x86_64 | samtools, 55 rows | 4 × 78 | | wall, geometric mean of the rows +0.0% | | | | same |
 <!-- latest:end -->
 
 ## main over time
 
 <!-- trend:begin -->
-No nightly run yet.
+main, night by night: minibwa's median wall time of the night's head (and its change against the night before), samtools' geometric mean change of the rows.
+
+| Night | main | minibwa-chm13 (linux-aarch64) | minibwa-grch38 (linux-aarch64) | minibwa-small (darwin-arm64) | samtools (darwin-arm64) | samtools (linux-x86_64) |
+|---|---|---|---|---|---|---|
+| 2026-12-20 | 7736653 | 38.3 s (+0.0% [-0.1, +0.2]) | 40.0 s (+0.0% [-0.0, +0.0]) | 11.7 s (-0.2% [-0.6, +0.5]) | +0.1% | +0.0% |
 <!-- trend:end -->
