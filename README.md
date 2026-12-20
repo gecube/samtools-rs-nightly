@@ -78,15 +78,14 @@ behave differently on an Apple chip, so a PR's own measurement on a Mac still co
 ## Latest run
 
 <!-- latest:begin -->
-Run of 2026-12-20 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50559936679)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
+Run of 2026-12-20 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/50587407330)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
 
 | Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Instructions | Peak RSS | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| main 7736653 → 7736653 (A/A) | darwin-arm64 | minibwa-small | 1 × 766 | 11.7 s | wall -0.2% [-0.6, +0.5] | -0.3% [-0.6, +0.3] | – | +0.0% | same |
-| main 7736653 → 7736653 (A/A) | linux-aarch64 | minibwa-chm13 | 4 × 232 | 38.3 s | cycles +0.0% [-0.1, +0.2] | +0.0% [-0.1, +0.2] | +0.0% | +0.0% | same |
-| main 7736653 → 7736653 (A/A) | linux-aarch64 | minibwa-grch38 | 4 × 221 | 39.9 s | cycles +0.0% [-0.0, +0.0] | +0.0% [-0.0, +0.0] | -0.0% | +0.0% | same |
-| main 7736653 → 7736653 (A/A) | darwin-arm64 | samtools, 55 rows | 2 × 77 | | wall, geometric mean of the rows +0.1% | | | | same |
-| main 7736653 → 7736653 (A/A) | linux-x86_64 | samtools, 55 rows | 4 × 78 | | wall, geometric mean of the rows +0.0% | | | | same |
+| v0.1.7 4134890 → 7736653e7d63f206fc9bb5621ace43bc26ea430e 7736653 | darwin-arm64 | minibwa-small | 1 × 146 | 11.7 s | wall +0.9% [-2.2, +3.7] | +0.3% [-0.7, +1.6] | – | +0.1% | same |
+| v0.1.7 4134890 → 7736653e7d63f206fc9bb5621ace43bc26ea430e 7736653 | linux-aarch64 | minibwa-chm13 | 2 × 55 | 31.4 s | cycles +0.1% [-0.1, +0.3] | +0.1% [-0.1, +0.3] | +0.0% | +0.0% | same |
+| v0.1.7 4134890 → 7736653e7d63f206fc9bb5621ace43bc26ea430e 7736653 | linux-aarch64 | minibwa-grch38 | 2 × 47 | 33.4 s | cycles +0.1% [+0.0, +0.4] | +0.1% [+0.0, +0.4] | -0.0% | +0.0% | same |
+| v0.1.7 4134890 → 7736653e7d63f206fc9bb5621ace43bc26ea430e 7736653 | linux-x86_64 | samtools, 55 rows | 2 × 19 | | wall, geometric mean of the rows +0.3% | | | | same |
 <!-- latest:end -->
 
 ## main over time
