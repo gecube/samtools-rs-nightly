@@ -78,21 +78,13 @@ behave differently on an Apple chip, so a PR's own measurement on a Mac still co
 ## Latest run
 
 <!-- latest:begin -->
-Run of 2026-12-23 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/51223530263)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
+Run of 2026-12-24 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/51490095529)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
 
 | Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Instructions | Peak RSS | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| main 4b504f6 → 2bcb329 | linux-aarch64 | minibwa-chm13 | 4 × 81 | 33.7 s | cycles +0.0% [-0.1, +0.2] | +0.0% [-0.1, +0.2] | -0.0% | -0.0% | same |
-| main 4b504f6 → 2bcb329 | linux-aarch64 | minibwa-grch38 | 4 × 73 | 40.9 s | cycles +0.1% [-0.1, +0.3] | +0.1% [-0.1, +0.3] | -0.0% | +0.0% | same |
-| PR #16 2bcb329 → 886432d | linux-aarch64 | minibwa-chm13 | 4 × 81 | 33.7 s | cycles +0.0% [-0.2, +0.2] | +0.1% [-0.2, +0.2] | +0.0% | -0.0% | same |
-| PR #16 2bcb329 → 886432d | linux-aarch64 | minibwa-grch38 | 4 × 73 | 41.0 s | cycles +0.0% [-0.1, +0.2] | +0.0% [-0.1, +0.2] | +0.0% | +0.0% | same |
-| PR #17 2bcb329 → 87a9922 | linux-aarch64 | minibwa-chm13 | 4 × 81 | 33.7 s | cycles -0.3% [-0.6, +0.0] | -0.3% [-0.6, -0.0] | -0.0% | +0.0% | same |
-| PR #17 2bcb329 → 87a9922 | linux-aarch64 | minibwa-grch38 | 4 × 73 | 40.9 s | cycles -0.2% [-0.4, -0.1] | -0.2% [-0.4, -0.1] | +0.0% | -0.0% | same |
-| main 4b504f6 → 2bcb329 | darwin-arm64 | samtools, 55 rows | 1 × 35 | | wall, geometric mean of the rows -0.1% | | | | same |
-| main 4b504f6 → 2bcb329 | linux-x86_64 | samtools, 55 rows | 4 × 26 | | wall, geometric mean of the rows +0.0% | | | | same |
-| PR #16 2bcb329 → 886432d | darwin-arm64 | samtools, 55 rows | 1 × 35 | | wall, geometric mean of the rows +1.2% | | | | slower: import/1, markdup_optical/1; cat/-: more memory |
-| PR #16 2bcb329 → 886432d | linux-x86_64 | samtools, 55 rows | 4 × 26 | | wall, geometric mean of the rows -0.1% | | | | same |
-| PR #17 2bcb329 → 87a9922 | linux-x86_64 | samtools, 55 rows | 4 × 26 | | wall, geometric mean of the rows -0.0% | | | | same |
+| main 2bcb329 → 8423fa9 | linux-aarch64 | minibwa-chm13 | 4 × 257 | 33.1 s | cycles -0.1% [-0.4, -0.0] | -0.1% [-0.4, -0.0] | -0.0% | -0.0% | same |
+| main 2bcb329 → 8423fa9 | linux-aarch64 | minibwa-grch38 | 4 × 232 | 39.3 s | cycles -0.3% [-0.4, -0.1] | -0.3% [-0.4, -0.0] | +0.0% | +0.0% | same |
+| main 2bcb329 → 8423fa9 | linux-x86_64 | samtools, 55 rows | 4 × 82 | | wall, geometric mean of the rows -0.0% | | | | faster: view_expr/4 |
 <!-- latest:end -->
 
 ## main over time
@@ -102,6 +94,7 @@ main, night by night: minibwa's median wall time of the night's head (and its ch
 
 | Night | main | minibwa-chm13 (linux-aarch64) | minibwa-grch38 (linux-aarch64) | minibwa-small (darwin-arm64) | samtools (darwin-arm64) | samtools (linux-x86_64) |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | 8423fa9 | 33.0 s (-0.1% [-0.4, -0.0]) | 39.1 s (-0.3% [-0.4, -0.1]) |  |  | -0.0% |
 | 2026-12-23 | 2bcb329 | 33.8 s (+0.0% [-0.1, +0.2]) | 41.1 s (+0.1% [-0.1, +0.3]) |  | -0.1% | +0.0% |
 | 2026-12-22 | 4b504f6 | 38.4 s (+0.4% [+0.4, +0.6]) | 41.3 s (+0.4% [+0.3, +0.6]) |  | +0.1% | -0.2% |
 | 2026-12-21 | 5b1788d | 39.4 s (-0.0% [-0.1, +0.1]) | 41.0 s (-0.1% [-0.2, +0.0]) | 12.4 s (-0.5% [-1.4, +0.3]) | -0.3% | +0.1% |
