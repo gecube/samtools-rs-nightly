@@ -78,13 +78,14 @@ behave differently on an Apple chip, so a PR's own measurement on a Mac still co
 ## Latest run
 
 <!-- latest:begin -->
-Run of 2026-12-26 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/51881450393)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
+Run of 2026-12-27 ([log](https://github.com/gecube/samtools-rs-nightly/actions/runs/52036718228)). Change = head against base, median of the per-round ratios, with its 95% interval; the primary metric is cycles where the runner counts them, else wall time.
 
 | Comparison | Platform | Workload | Shards × rounds | Base wall | Change (primary) | CPU | Instructions | Peak RSS | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| main 8423fa9 → 8423fa9 (A/A) | linux-aarch64 | minibwa-chm13 | 4 × 241 | 38.3 s | cycles +0.0% [-0.1, +0.1] | +0.0% [-0.1, +0.1] | -0.0% | -0.0% | same |
-| main 8423fa9 → 8423fa9 (A/A) | linux-aarch64 | minibwa-grch38 | 4 × 227 | 41.2 s | cycles -0.0% [-0.1, +0.0] | -0.0% [-0.1, +0.0] | +0.0% | -0.0% | same |
-| main 8423fa9 → 8423fa9 (A/A) | linux-x86_64 | samtools, 55 rows | 4 × 87 | | wall, geometric mean of the rows +0.0% | | | | same |
+| main 8423fa9 → 8423fa9 (A/A) | linux-aarch64 | minibwa-chm13 | 4 × 260 | 31.3 s | cycles +0.0% [-0.0, +0.1] | +0.0% [-0.0, +0.1] | +0.0% | +0.0% | same |
+| main 8423fa9 → 8423fa9 (A/A) | linux-aarch64 | minibwa-grch38 | 4 × 218 | 40.7 s | cycles -0.0% [-0.1, +0.0] | -0.0% [-0.1, +0.0] | -0.0% | -0.0% | same |
+| main 8423fa9 → 8423fa9 (A/A) | darwin-arm64 | samtools, 55 rows | 2 × 75 | | wall, geometric mean of the rows +0.1% | | | | same |
+| main 8423fa9 → 8423fa9 (A/A) | linux-x86_64 | samtools, 55 rows | 4 × 88 | | wall, geometric mean of the rows -0.0% | | | | same |
 <!-- latest:end -->
 
 ## main over time
@@ -94,6 +95,7 @@ main, night by night: minibwa's median wall time of the night's head (and its ch
 
 | Night | main | minibwa-chm13 (linux-aarch64) | minibwa-grch38 (linux-aarch64) | minibwa-small (darwin-arm64) | samtools (darwin-arm64) | samtools (linux-x86_64) |
 |---|---|---|---|---|---|---|
+| 2026-12-27 | 8423fa9 | 31.3 s (+0.0% [-0.0, +0.1]) | 40.7 s (-0.0% [-0.1, +0.0]) |  | +0.1% | -0.0% |
 | 2026-12-26 | 8423fa9 | 38.5 s (+0.0% [-0.1, +0.1]) | 41.2 s (-0.0% [-0.1, +0.0]) |  |  | +0.0% |
 | 2026-12-25 | 8423fa9 | 38.6 s (-0.0% [-0.1, +0.1]) | 42.0 s (-0.0% [-0.1, +0.1]) | 12.5 s (-0.3% [-0.9, +0.4]) | -0.1% | -0.0% |
 | 2026-12-24 | 8423fa9 | 33.0 s (-0.1% [-0.4, -0.0]) | 39.1 s (-0.3% [-0.4, -0.1]) |  |  | -0.0% |
